@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٥٠ وصفة كيتو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#0a2b24;
+    --bg-2:#0f3d33;
+    --glass:rgba(255,255,255,0.07);
+    --glass-strong:rgba(255,255,255,0.13);
+    --glass-border:rgba(255,255,255,0.18);
+    --ink:#f3f6f4;
+    --ink-soft:#c9d8d2;
+    --gold:#e6b84f;
+    --coral:#ff8a6b;
+    --mint:#7fe3b4;
+    --shadow:0 8px 32px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(700px 500px at 15% 10%, rgba(230,184,79,0.20), transparent 60%),
+      radial-gradient(600px 500px at 85% 20%, rgba(127,227,180,0.18), transparent 60%),
+      radial-gradient(700px 600px at 50% 100%, rgba(255,138,107,0.14), transparent 60%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2) 60%, #081f1a);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* floating blurred blobs — signature element */
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.55;
+    z-index:0;
+    pointer-events:none;
+    animation:drift 22s ease-in-out infinite;
+  }
+  .blob.b1{width:340px;height:340px;background:#f4d06f;top:-80px;right:-60px;animation-duration:26s;}
+  .blob.b2{width:280px;height:280px;background:#5fd6a3;bottom:5%;left:-80px;animation-duration:30s;animation-delay:2s;}
+  .blob.b3{width:220px;height:220px;background:#ff9376;top:40%;right:20%;animation-duration:24s;animation-delay:4s;}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(30px,-25px) scale(1.08);}
+    66%{transform:translate(-20px,20px) scale(0.95);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .blob{animation:none;}
+    *{animation-duration:0.001s !important; transition-duration:0.15s !important;}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 18px 70px;}
+
+  header{
+    text-align:center;
+    padding:18px 10px 26px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.5px;color:var(--gold);
+    background:var(--glass);border:1px solid var(--glass-border);
+    padding:6px 16px;border-radius:999px;backdrop-filter:blur(10px);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    font-size:clamp(30px,6vw,52px);
+    margin:0 0 8px;
+    background:linear-gradient(90deg,#fff, var(--mint) 60%, var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1.15;
+  }
+  .subtitle{color:var(--ink-soft);font-size:16px;max-width:560px;margin:0 auto;}
+
+  /* controls */
+  .controls{
+    position:sticky;top:12px;z-index:5;
+    background:var(--glass-strong);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-radius:22px;
+    padding:16px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+  }
+  .search-box{
+    position:relative;
+    margin-bottom:14px;
+  }
+  .search-box input{
+    width:100%;
+    padding:14px 46px 14px 16px;
+    border-radius:14px;
+    border:1px solid var(--glass-border);
+    background:rgba(0,0,0,0.18);
+    color:var(--ink);
+    font-family:inherit;
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .search-box input::placeholder{color:#9fb3ac;}
+  .search-box input:focus{
+    border-color:var(--mint);
+    box-shadow:0 0 0 3px rgba(127,227,180,0.25);
+  }
+  .search-box svg{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;stroke:var(--ink-soft);
+  }
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.05);
+    color:var(--ink-soft);
+    font-family:inherit;font-size:13.5px;font-weight:500;
+    cursor:pointer;
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  .chip:hover{background:rgba(255,255,255,0.12);color:var(--ink);}
+  .chip:focus-visible{outline:2px solid var(--mint);outline-offset:2px;}
+  .chip.active{
+    background:linear-gradient(135deg, var(--gold), var(--coral));
+    color:#241705;border-color:transparent;font-weight:700;
+    box-shadow:0 4px 16px rgba(230,184,79,0.35);
+  }
+
+  .result-count{color:var(--ink-soft);font-size:13.5px;margin:2px 4px 16px;}
+
+  /* grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:16px;
+  }
+  .card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-radius:20px;
+    padding:18px;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+    display:flex;flex-direction:column;gap:10px;
+    text-align:right;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg, rgba(255,255,255,0.10), transparent 40%);
+    pointer-events:none;
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-4px);
+    background:var(--glass-strong);
+    box-shadow:0 14px 40px rgba(0,0,0,0.45);
+    outline:none;
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;}
+  .card-emoji{
+    font-size:28px;
+    width:48px;height:48px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.08);
+    border-radius:14px;border:1px solid var(--glass-border);
+  }
+  .card-num{font-size:12px;color:var(--ink-soft);font-weight:600;letter-spacing:.5px;}
+  .card h3{margin:0;font-size:17.5px;font-weight:700;color:var(--ink);line-height:1.4;}
+  .card-ing{color:var(--ink-soft);font-size:13.5px;line-height:1.6;min-height:42px;}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+  .time-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:#1e1305;
+    background:linear-gradient(135deg,var(--gold),var(--coral));
+    padding:5px 12px;border-radius:999px;
+  }
+  .view-btn{
+    font-size:13px;color:var(--mint);font-weight:600;
+  }
+
+  .empty-state{
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+  }
+  .empty-state .e-emoji{font-size:40px;margin-bottom:10px;}
+
+  /* modal */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(4,15,12,0.6);
+    backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;
+    z-index:50;padding:16px;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    width:100%;max-width:560px;max-height:86vh;overflow-y:auto;
+    background:linear-gradient(165deg, rgba(20,55,46,0.92), rgba(10,35,29,0.94));
+    border:1px solid var(--glass-border);
+    border-radius:24px;
+    padding:26px;
+    box-shadow:0 24px 70px rgba(0,0,0,0.55);
+    backdrop-filter:blur(24px) saturate(150%);
+    -webkit-backdrop-filter:blur(24px) saturate(150%);
+    position:relative;
+    animation:pop .22s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  .modal-close{
+    position:absolute;left:16px;top:16px;
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);
+    color:var(--ink);font-size:18px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .modal-close:hover{background:rgba(255,255,255,0.18);}
+  .modal-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-left:40px;}
+  .modal-emoji{
+    font-size:34px;width:60px;height:60px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.09);border-radius:16px;border:1px solid var(--glass-border);
+  }
+  .modal-head h2{margin:0 0 6px;font-size:22px;font-weight:800;}
+  .modal-meta{display:flex;gap:8px;flex-wrap:wrap;}
+  .section-label{
+    font-size:13px;font-weight:700;color:var(--mint);
+    letter-spacing:.3px;margin:20px 0 10px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .ing-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+  .ing-list li{
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--glass-border);
+    border-radius:12px;padding:10px 14px;
+    font-size:14.5px;color:var(--ink);
+    display:flex;justify-content:space-between;gap:10px;
+  }
+  .ing-list li span.amt{color:var(--gold);font-weight:700;white-space:nowrap;}
+  .steps-list{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:12px;}
+  .steps-list li{
+    counter-increment:step;
+    position:relative;
+    padding:4px 0 4px 0;
+    padding-inline-start:44px;
+    font-size:14.5px;line-height:1.7;color:var(--ink-soft);
+    min-height:32px;
+  }
+  .steps-list li::before{
+    content:counter(step);
+    position:absolute;inset-inline-start:0;top:0;
+    width:32px;height:32px;border-radius:10px;
+    background:linear-gradient(135deg, var(--gold), var(--coral));
+    color:#241705;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:12.5px;
+    margin-top:36px;opacity:.7;
+  }
+
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .controls{position:static;}
+    h1{font-size:28px;}
+  }
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:10px;}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">🥑 دليل الوصفات الكيتونية</div>
+    <h1>٥٠ وصفة كيتو سهلة وسريعة</h1>
+    <p class="subtitle">اختر وصفتك المفضلة، ابحث بالاسم أو المكوّن، أو صفّي حسب الوقت المتاح لديك</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="ابحث عن وصفة أو مكوّن... مثل: دجاج، بيض، جبن">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">الكل</button>
+      <button class="chip" data-filter="0-15">حتى ١٥ دقيقة ⚡</button>
+      <button class="chip" data-filter="16-30">١٦ - ٣٠ دقيقة</button>
+      <button class="chip" data-filter="31-999">أكثر من ٣٠ دقيقة 🍲</button>
+    </div>
+  </div>
+
+  <p class="result-count" id="resultCount"></p>
+  <div class="grid" id="grid"></div>
+
+  <footer>٥٠ وصفة كيتونية مختارة بعناية — استمتع بأكل صحي ولذيذ 🌿</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeBtn" aria-label="إغلاق">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const recipes = [
+{id:1,name:"بيض بالتونة",emoji:"🥚",time:10,ingSummary:"تونة + ٢-٣ بيض + بهارات",
+ ingredients:[["تونة معلبة مصفاة","علبة واحدة"],["بيض","٣ حبات"],["ملح وفلفل أسود","حسب الرغبة"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["اخفقي البيض جيدًا في وعاء وأضيفي الملح والفلفل.","اخلطي التونة المصفاة مع البيض المخفوق.","سخّني الزيت في مقلاة على نار متوسطة واسكبي الخليط.","اطهي حتى ينضج الوجه ثم قدّميه ساخنًا."]},
+{id:2,name:"شكشوكة كيتو",emoji:"🍳",time:15,ingSummary:"بيض + طماطم قليلة + فلفل + بهارات",
+ ingredients:[["بيض","٤ حبات"],["طماطم مقطعة صغيرة","حبة واحدة"],["فلفل رومي مفروم","نصف حبة"],["ثوم مهروس","فص واحد"],["كمون وبابريكا","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["سخّني الزيت وقلّبي الفلفل والثوم حتى يلين.","أضيفي الطماطم والبهارات واطهي ٥ دقائق.","اكسري البيض فوق الخليط مباشرة في المقلاة.","غطّي المقلاة واتركيها حتى ينضج البيض على قوامك المفضل."]},
+{id:3,name:"بيض بالجبن والزعتر",emoji:"🧀",time:10,ingSummary:"بيض + جبن + زعتر + زيت زيتون",
+ ingredients:[["بيض","٣ حبات"],["جبن شيدر أو موزاريلا مبشور","نصف كوب"],["زعتر جاف","١ ملعقة صغيرة"],["زيت زيتون","١ ملعقة كبيرة"],["ملح","حسب الرغبة"]],
+ steps:["اخفقي البيض مع الملح والزعتر.","سخّني الزيت في مقلاة غير لاصقة.","اسكبي البيض ورشّي الجبن فوقه مباشرة.","اطهي على نار هادئة حتى يذوب الجبن وينضج البيض."]},
+{id:4,name:"ملفوف بالبيض",emoji:"🥬",time:15,ingSummary:"ملفوف + بيض + كمون + فلفل",
+ ingredients:[["ملفوف مقطع شرائح رفيعة","٢ كوب"],["بيض","٣ حبات"],["كمون","نصف ملعقة صغيرة"],["فلفل أسود","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["سخّني الزيت وقلّبي الملفوف حتى يذبل قليلًا.","أضيفي الكمون والفلفل وقلّبي.","اخفقي البيض واسكبيه فوق الملفوف.","اطهي مع التقليب حتى يتماسك البيض تمامًا."]},
+{id:5,name:"كفتة تونة",emoji:"🐟",time:15,ingSummary:"تونة + بيضة + بقدونس + بهارات",
+ ingredients:[["تونة مصفاة","علبتان"],["بيضة","حبة واحدة"],["بقدونس مفروم","٢ ملعقة كبيرة"],["ثوم بودرة وفلفل أسود","حسب الرغبة"],["زيت زيتون للقلي","حسب الحاجة"]],
+ steps:["اخلطي التونة مع البيضة والبقدونس والبهارات.","شكّلي العجينة أقراصًا صغيرة بيدك.","سخّني الزيت في مقلاة على نار متوسطة.","اقلي الأقراص من الجهتين حتى تحمّر."]},
+{id:6,name:"أومليت الفطر والجبن",emoji:"🍄",time:15,ingSummary:"بيض + فطر + جبن",
+ ingredients:[["بيض","٣ حبات"],["فطر مقطع شرائح","كوب واحد"],["جبن مبشور","نصف كوب"],["زبدة","١ ملعقة كبيرة"],["ملح وفلفل","حسب الرغبة"]],
+ steps:["سخّني الزبدة وقلّبي الفطر حتى يفقد ماءه.","اخفقي البيض مع الملح والفلفل واسكبيه فوق الفطر.","رشّي الجبن فوق نصف الأومليت.","اطووا الأومليت على شكل هلال وقدّميه ساخنًا."]},
+{id:7,name:"سلطة تونة كيتو",emoji:"🥗",time:10,ingSummary:"تونة + خس + خيار + مايونيز",
+ ingredients:[["تونة مصفاة","علبة واحدة"],["خس مقطع","كوب واحد"],["خيار مقطع مكعبات","حبة واحدة"],["مايونيز","٢ ملعقة كبيرة"],["ليمون وملح","حسب الرغبة"]],
+ steps:["اخلطي التونة مع المايونيز وعصير الليمون.","أضيفي الخيار المقطع وقلّبي.","رتّبي الخس في طبق التقديم.","ضعي خليط التونة فوق الخس وقدّميها فورًا."]},
+{id:8,name:"باذنجان بالبيض",emoji:"🍆",time:20,ingSummary:"باذنجان + بيض + ثوم بودرة + بهارات",
+ ingredients:[["باذنجان مقطع شرائح","حبة متوسطة"],["بيض","٢ حبة"],["ثوم بودرة","نصف ملعقة صغيرة"],["ملح وفلفل أسود","حسب الرغبة"],["زيت زيتون","٣ ملعقة كبيرة"]],
+ steps:["رشّي شرائح الباذنجان بالملح واتركيها ١٠ دقائق ثم جفّفيها.","اقلي الشرائح في الزيت حتى تتحمّر من الجهتين.","اخفقي البيض مع الثوم بودرة والفلفل.","اسكبي البيض فوق الباذنجان في المقلاة واطهي حتى ينضج."]},
+{id:9,name:"كوسة بالبيض",emoji:"🥒",time:20,ingSummary:"كوسة + بيض + جبن",
+ ingredients:[["كوسة مبشورة","٢ حبة"],["بيض","٣ حبات"],["جبن مبشور","نصف كوب"],["ملح وفلفل","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["اعصري الكوسة المبشورة من الماء الزائد جيدًا.","اخلطيها مع البيض والجبن والملح والفلفل.","سخّني الزيت واسكبي الخليط في المقلاة.","اطهي على نار هادئة من الجهتين حتى يتماسك تمامًا."]},
+{id:10,name:"عجة القرنبيط والجبن",emoji:"🥦",time:25,ingSummary:"قرنبيط + بيض + جبن + بهارات",
+ ingredients:[["قرنبيط مسلوق ومهروس خشن","كوب ونصف"],["بيض","٣ حبات"],["جبن مبشور","نصف كوب"],["بابريكا وملح","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["اسلقي القرنبيط حتى يلين ثم صفّيه جيدًا.","اخلطيه مع البيض والجبن والبهارات.","اسكبي الخليط في مقلاة بها زيت ساخن.","اطهي على نار هادئة حتى يتماسك من الجهتين."]},
+{id:11,name:"شوربة قرنبيط بالكريمة",emoji:"🍲",time:25,ingSummary:"قرنبيط + كريمة طبخ + جبن + مرق",
+ ingredients:[["قرنبيط مقطع زهرات","٣ كوب"],["مرق دجاج","٣ كوب"],["كريمة طبخ","نصف كوب"],["جبن مبشور","ربع كوب"],["ثوم وملح","حسب الرغبة"]],
+ steps:["اسلقي القرنبيط في المرق حتى يلين تمامًا.","اهرسي الخليط بالخلاط حتى يصبح ناعمًا.","أضيفي الكريمة والجبن وقلّبي على نار هادئة.","اتركيها تغلي دقيقتين ثم قدّميها ساخنة."]},
+{id:12,name:"قرنبيط بالكريمة والجبن",emoji:"🥦",time:25,ingSummary:"قرنبيط + كريمة + جبن + بهارات",
+ ingredients:[["قرنبيط مقطع زهرات","٤ كوب"],["كريمة طبخ","نصف كوب"],["جبن مبشور","نصف كوب"],["ثوم مهروس","فص واحد"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["اسلقي القرنبيط قليلًا حتى يبدأ يلين.","سخّني الثوم في مقلاة ثم أضيفي القرنبيط.","اسكبي الكريمة ونصف الجبن وقلّبي على نار هادئة.","رشّي باقي الجبن وغطّي حتى يذوب تمامًا."]},
+{id:13,name:"صينية خضار كيتو",emoji:"🥘",time:30,ingSummary:"باذنجان + كوسة + قرنبيط + جبن",
+ ingredients:[["باذنجان مقطع مكعبات","حبة واحدة"],["كوسة مقطعة مكعبات","حبتان"],["قرنبيط مقطع زهرات","كوب واحد"],["جبن مبشور","نصف كوب"],["زيت زيتون وبهارات","حسب الرغبة"]],
+ steps:["سخّني الفرن على ٢٠٠ درجة مئوية.","رصّي الخضار في صينية وأضيفي الزيت والبهارات.","اخبزيها ٢٠ دقيقة حتى تلين.","رشّي الجبن فوقها وأعيديها للفرن حتى يذوب ويتحمّر."]},
+{id:14,name:"دجاج بالثوم والبابريكا",emoji:"🍗",time:30,ingSummary:"دجاج + زيت زيتون + ثوم + بابريكا",
+ ingredients:[["صدور دجاج","٢ حبة"],["ثوم مهروس","٣ فصوص"],["بابريكا","١ ملعقة صغيرة"],["زيت زيتون","٢ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["تبّلي الدجاج بالثوم والبابريكا والملح والفلفل.","اتركيه يتشرّب النكهة ١٠ دقائق.","سخّني الزيت واقلي الدجاج على نار متوسطة.","اطهيه حتى ينضج تمامًا من الجهتين."]},
+{id:15,name:"دجاج مع ملفوف",emoji:"🍗",time:30,ingSummary:"دجاج + ملفوف + بهارات",
+ ingredients:[["صدور دجاج مقطعة شرائح","٢ حبة"],["ملفوف مقطع شرائح","٣ كوب"],["ثوم مهروس","فص واحد"],["زيت زيتون","٢ ملعقة كبيرة"],["ملح وفلفل وكمون","حسب الرغبة"]],
+ steps:["سخّني الزيت وقلّبي الدجاج حتى يتغيّر لونه.","أضيفي الثوم والبهارات وقلّبي دقيقة.","أضيفي الملفوف واطهي مع التقليب.","غطّي المقلاة واتركيها ١٠ دقائق حتى ينضج كل شيء."]},
+{id:16,name:"سلطة دجاج كيتو",emoji:"🥗",time:20,ingSummary:"دجاج مسلوق/مشوي + خس + خيار + صوص",
+ ingredients:[["صدر دجاج مشوي مقطع","حبة واحدة"],["خس مقطع","كوبان"],["خيار مقطع","حبة واحدة"],["زيت زيتون وخل تفاح","٢ ملعقة كبيرة"],["ملح وفلفل","حسب الرغبة"]],
+ steps:["اشوي أو اسلقي صدر الدجاج ثم قطّعيه.","رتّبي الخس والخيار في وعاء التقديم.","أضيفي الدجاج فوق الخضار.","اسكبي الزيت والخل ورشّي الملح والفلفل وقلّبي."]},
+{id:17,name:"دجاج بالخضار المشوية",emoji:"🍗",time:35,ingSummary:"دجاج + كوسة + باذنجان + فلفل",
+ ingredients:[["صدور دجاج","٢ حبة"],["كوسة مقطعة","حبة واحدة"],["باذنجان مقطع","حبة واحدة"],["فلفل رومي مقطع","حبة واحدة"],["زيت زيتون وبهارات","حسب الرغبة"]],
+ steps:["تبّلي الدجاج والخضار بالزيت والبهارات.","سخّني الفرن على ٢٠٠ درجة مئوية.","رصّي الدجاج والخضار في صينية واحدة.","اخبزيها ٢٥-٣٠ دقيقة حتى ينضج الدجاج ويتحمّر."]},
+{id:18,name:"قرنبيط بدل الأرز مع الدجاج",emoji:"🍚",time:35,ingSummary:"قرنبيط مفروم + دجاج + بهارات",
+ ingredients:[["قرنبيط مفروم ناعم (أرز قرنبيط)","٣ كوب"],["صدر دجاج مقطع مكعبات","حبة واحدة"],["ثوم مهروس","فص واحد"],["زيت زيتون","٢ ملعقة كبيرة"],["بهارات مشكلة وملح","حسب الرغبة"]],
+ steps:["سخّني الزيت وقلّبي الدجاج حتى ينضج.","أضيفي الثوم وقلّبي دقيقة واحدة.","أضيفي أرز القرنبيط والبهارات.","قلّبي على نار متوسطة ٨-١٠ دقائق حتى يلين القرنبيط."]},
+{id:19,name:"شوربة دجاج كيتو",emoji:"🍲",time:35,ingSummary:"دجاج + مرق + كريمة قليلة + خضار",
+ ingredients:[["صدر دجاج مقطع","حبة واحدة"],["مرق دجاج","٤ كوب"],["كريمة طبخ","ربع كوب"],["كوسة وقرنبيط مقطع","كوب واحد"],["ملح وفلفل","حسب الرغبة"]],
+ steps:["اسلقي الدجاج في المرق حتى ينضج.","أضيفي الخضار المقطعة واتركيها تنضج.","أضيفي الكريمة وقلّبي على نار هادئة.","اتركيها تغلي ٥ دقائق ثم قدّميها ساخنة."]},
+{id:20,name:"تونة بالكريمة والجبن",emoji:"🐟",time:20,ingSummary:"تونة + كريمة طبخ + جبن + فلفل",
+ ingredients:[["تونة مصفاة","علبتان"],["كريمة طبخ","نصف كوب"],["جبن مبشور","نصف كوب"],["فلفل رومي مقطع صغير","نصف حبة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["سخّني الفلفل في مقلاة حتى يلين قليلًا.","أضيفي التونة وقلّبي معه.","اسكبي الكريمة ونصف الجبن وقلّبي على نار هادئة.","رشّي باقي الجبن وغطّي حتى يذوب."]},
+{id:21,name:"باذنجان بالجبن والكريمة",emoji:"🍆",time:30,ingSummary:"باذنجان + جبن + كريمة طبخ",
+ ingredients:[["باذنجان مقطع شرائح","حبتان"],["كريمة طبخ","نصف كوب"],["جبن مبشور","كوب واحد"],["زيت زيتون","٣ ملعقة كبيرة"],["ملح وفلفل","حسب الرغبة"]],
+ steps:["اقلي شرائح الباذنجان في الزيت حتى تتحمّر.","رتّبيها في صينية فرن.","اسكبي الكريمة فوقها ورشّي الجبن.","اخبزيها ١٥ دقيقة حتى يذوب الجبن ويتحمّر الوجه."]},
+{id:22,name:"دجاج بالكريمة والقرنبيط",emoji:"🍗",time:35,ingSummary:"دجاج + قرنبيط + كريمة + جبن",
+ ingredients:[["صدر دجاج مقطع مكعبات","حبتان"],["قرنبيط مقطع زهرات","كوبان"],["كريمة طبخ","نصف كوب"],["جبن مبشور","نصف كوب"],["ثوم وبهارات","حسب الرغبة"]],
+ steps:["سخّني الزيت وقلّبي الدجاج حتى يتحمّر.","أضيفي القرنبيط والثوم وقلّبي.","غطّي واطهي على نار هادئة ١٠ دقائق.","أضيفي الكريمة والجبن واطهي حتى يتماسك القوام."]},
+{id:23,name:"صينية دجاج بالجبن",emoji:"🍗",time:40,ingSummary:"دجاج + جبن + كريمة قليلة + بهارات",
+ ingredients:[["أفخاذ أو صدور دجاج","٤ قطع"],["جبن موزاريلا مبشور","كوب واحد"],["كريمة طبخ","ربع كوب"],["ثوم بودرة وبابريكا","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["تبّلي الدجاج وضعيه في صينية فرن.","اسكبي الكريمة فوقه ورشّي البهارات.","اخبزيه على ١٩٠ درجة مئوية ٢٥ دقيقة.","رشّي الجبن فوقه وأعيديه للفرن حتى يذوب ويتحمّر."]},
+{id:24,name:"لحم مفروم مع البيض",emoji:"🥩",time:25,ingSummary:"لحم مفروم + بيض + بهارات",
+ ingredients:[["لحم مفروم","٢٥٠ غرام"],["بيض","٣ حبات"],["بصل مفروم صغير","نصف حبة"],["بهارات مشكلة وملح","حسب الرغبة"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["سخّني الزيت وقلّبي البصل حتى يذبل.","أضيفي اللحم المفروم والبهارات واطهي حتى ينضج.","اخفقي البيض واسكبيه فوق اللحم.","قلّبي على نار هادئة حتى يتماسك البيض."]},
+{id:25,name:"كباب لحم بدون خبز",emoji:"🥩",time:35,ingSummary:"لحم مفروم + بقدونس + بهارات + سلطة",
+ ingredients:[["لحم مفروم","٣٠٠ غرام"],["بقدونس مفروم","٣ ملعقة كبيرة"],["بصل مبشور","نصف حبة"],["بهارات كباب وملح","حسب الرغبة"],["سلطة خضار جانبية","حسب الرغبة"]],
+ steps:["اخلطي اللحم مع البصل والبقدونس والبهارات جيدًا.","شكّلي الخليط أصابع كباب.","اشويها على الفرن أو الشواية حتى تنضج.","قدّميها مع سلطة خضار طازجة."]},
+{id:26,name:"كفتة دجاج",emoji:"🍗",time:40,ingSummary:"دجاج مفروم + بهارات + بيض",
+ ingredients:[["دجاج مفروم","٣٠٠ غرام"],["بيضة","حبة واحدة"],["بصل وثوم مفروم","حسب الرغبة"],["بهارات مشكلة وملح","حسب الرغبة"],["زيت زيتون للقلي","حسب الحاجة"]],
+ steps:["اخلطي الدجاج المفروم مع البيضة والبصل والبهارات.","شكّلي الخليط أقراصًا أو أصابع.","سخّني الزيت في مقلاة على نار متوسطة.","اقلي الكفتة حتى تنضج وتتحمّر من الجهتين."]},
+{id:27,name:"باذنجان باللحم المفروم",emoji:"🍆",time:45,ingSummary:"باذنجان + لحم مفروم + طماطم قليلة",
+ ingredients:[["باذنجان مقطع شرائح","حبتان"],["لحم مفروم","٢٥٠ غرام"],["طماطم مقطعة صغيرة","حبة واحدة"],["ثوم وبهارات","حسب الرغبة"],["زيت زيتون","٣ ملعقة كبيرة"]],
+ steps:["اقلي شرائح الباذنجان حتى تتحمّر ثم صفّيها.","سخّني الزيت واطبخي اللحم المفروم مع الثوم والبهارات.","أضيفي الطماطم واتركيها تنضج قليلًا.","رصّي الباذنجان واللحم بالتبادل في صينية واخبزيها ١٠ دقائق."]},
+{id:28,name:"كوسة محشية لحم",emoji:"🥒",time:50,ingSummary:"كوسة + لحم مفروم + بهارات",
+ ingredients:[["كوسة مفرغة من الداخل","٦ حبات"],["لحم مفروم","٣٠٠ غرام"],["بصل مفروم وبهارات","حسب الرغبة"],["مرق أو ماء للطبخ","٢ كوب"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["اخلطي اللحم المفروم مع البصل والبهارات.","احشي الكوسة المفرغة بالخليط.","رصّيها في قدر وأضيفي المرق حتى يغطيها نصفها.","اطهيها على نار هادئة ٣٠-٣٥ دقيقة حتى تنضج."]},
+{id:29,name:"برجر لحم بدون خبز",emoji:"🍔",time:30,ingSummary:"لحم مفروم + جبن + خس",
+ ingredients:[["لحم مفروم","٢٥٠ غرام"],["جبن شيدر شرائح","٢ شريحة"],["خس وطماطم للتقديم","حسب الرغبة"],["ملح وفلفل أسود","حسب الرغبة"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["شكّلي اللحم المفروم أقراص برجر وتبّليها بالملح والفلفل.","سخّني مقلاة بها القليل من الزيت.","اشوي أقراص اللحم على الجهتين حتى تنضج.","ضعي الجبن فوقها ثم قدّميها ملفوفة بورقة خس بدلًا من الخبز."]},
+{id:30,name:"صينية كيتو مشكلة",emoji:"🥘",time:45,ingSummary:"دجاج + خضار + جبن + كريمة",
+ ingredients:[["صدر دجاج مقطع مكعبات","حبتان"],["خضار مشكلة (كوسة، باذنجان، فلفل)","٢ كوب"],["كريمة طبخ","نصف كوب"],["جبن مبشور","نصف كوب"],["زيت زيتون وبهارات","حسب الرغبة"]],
+ steps:["سخّني الفرن على ٢٠٠ درجة مئوية.","رصّي الدجاج والخضار في صينية وتبّليهما بالزيت والبهارات.","اخبزيها ٢٥ دقيقة ثم اسكبي الكريمة فوقها.","رشّي الجبن وأعيديها للفرن حتى يذوب ويتحمّر."]},
+{id:31,name:"سمك مشوي بالليمون والثوم",emoji:"🐟",time:25,ingSummary:"سمك + ليمون + ثوم + زيت زيتون",
+ ingredients:[["فيليه سمك (هامور أو سلمون)","٢ قطعة"],["ليمون","حبة واحدة"],["ثوم مهروس","فصان"],["زيت زيتون","٢ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["تبّلي السمك بالثوم وعصير الليمون والملح والفلفل.","اتركيه يتشرّب النكهة ١٠ دقائق.","سخّني مقلاة أو شواية على نار متوسطة.","اشوي السمك ٤-٥ دقائق لكل جهة حتى ينضج."]},
+{id:32,name:"جمبري بالثوم والزبدة",emoji:"🦐",time:20,ingSummary:"جمبري + زبدة + ثوم + فلفل",
+ ingredients:[["جمبري مقشر","٣٠٠ غرام"],["زبدة","٢ ملعقة كبيرة"],["ثوم مهروس","٣ فصوص"],["فلفل أحمر حار (اختياري)","حسب الرغبة"],["ملح وعصير ليمون","حسب الرغبة"]],
+ steps:["سخّني الزبدة في مقلاة على نار متوسطة.","أضيفي الثوم وقلّبي حتى تفوح رائحته.","أضيفي الجمبري والملح والفلفل.","قلّبي ٣-٤ دقائق فقط حتى ينضج الجمبري ويتغير لونه."]},
+{id:33,name:"سلمون بالكريمة والسبانخ",emoji:"🐟",time:25,ingSummary:"سلمون + كريمة + سبانخ + ثوم",
+ ingredients:[["فيليه سلمون","٢ قطعة"],["سبانخ طازجة","كوبان"],["كريمة طبخ","نصف كوب"],["ثوم مهروس","فص واحد"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["اشوي السلمون في مقلاة حتى يتحمّر من الجهتين وانزعيه جانبًا.","في نفس المقلاة قلّبي الثوم والسبانخ حتى تذبل.","اسكبي الكريمة وقلّبي على نار هادئة.","أعيدي السلمون للمقلاة واطهيه دقيقتين إضافيتين."]},
+{id:34,name:"فطر محشي بالجبن",emoji:"🍄",time:25,ingSummary:"فطر + جبن + ثوم + بقدونس",
+ ingredients:[["فطر كبير الحجم مفرّغ الوسط","١٠ حبات"],["جبن كريمي أو موزاريلا","نصف كوب"],["ثوم مهروس","فص واحد"],["بقدونس مفروم","١ ملعقة كبيرة"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["سخّني الفرن على ٢٠٠ درجة مئوية.","اخلطي الجبن مع الثوم والبقدونس.","احشي رؤوس الفطر بخليط الجبن.","رصّيها في صينية واخبزيها ١٥-١٨ دقيقة حتى يذوب الجبن."]},
+{id:35,name:"سبانخ بالجبن والكريمة",emoji:"🥬",time:20,ingSummary:"سبانخ + جبن + كريمة + ثوم",
+ ingredients:[["سبانخ طازجة أو مجمدة","٣ كوب"],["كريمة طبخ","نصف كوب"],["جبن مبشور","نصف كوب"],["ثوم مهروس","فص واحد"],["ملح وجوزة الطيب","حسب الرغبة"]],
+ steps:["سخّني القليل من الزيت وقلّبي الثوم.","أضيفي السبانخ واطهيها حتى تذبل.","اسكبي الكريمة وقلّبي على نار هادئة.","رشّي الجبن وغطّي حتى يذوب تمامًا."]},
+{id:36,name:"صدور دجاج محشية بالجبن والسبانخ",emoji:"🍗",time:40,ingSummary:"دجاج + جبن + سبانخ + بهارات",
+ ingredients:[["صدور دجاج سميكة","٢ حبة"],["سبانخ مطبوخة ومصفاة","كوب واحد"],["جبن كريمي","نصف كوب"],["ثوم بودرة وبابريكا","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["اعملي شقًا جانبيًا في كل صدر دجاج لتشكيل جيب.","اخلطي السبانخ مع الجبن واحشي بها الدجاج.","ثبّتي الفتحة بخلة خشبية وتبّلي الدجاج من الخارج.","اقلي أو اخبزي الدجاج حتى ينضج تمامًا من الداخل."]},
+{id:37,name:"كبدة دجاج بالثوم",emoji:"🍗",time:20,ingSummary:"كبدة دجاج + ثوم + بصل قليل + بهارات",
+ ingredients:[["كبدة دجاج مقطعة","٣٠٠ غرام"],["ثوم مهروس","٣ فصوص"],["بصل مفروم صغير","نصف حبة"],["بهارات كبدة وملح","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["اغسلي الكبدة جيدًا وصفّيها من الماء.","سخّني الزيت وقلّبي البصل والثوم حتى يذبلا.","أضيفي الكبدة والبهارات على نار عالية.","قلّبي ٦-٨ دقائق فقط حتى تنضج دون أن تجف."]},
+{id:38,name:"بروكلي بالجبن والثوم",emoji:"🥦",time:20,ingSummary:"بروكلي + جبن + ثوم + زبدة",
+ ingredients:[["بروكلي مقطع زهرات","٣ كوب"],["جبن مبشور","نصف كوب"],["ثوم مهروس","فصان"],["زبدة","١ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["اسلقي البروكلي بخارًا لمدة ٥ دقائق حتى يلين قليلًا.","سخّني الزبدة وقلّبي الثوم في مقلاة.","أضيفي البروكلي وقلّبيه مع الثوم.","رشّي الجبن فوقه وغطّي حتى يذوب."]},
+{id:39,name:"سلطة أفوكادو بالجمبري",emoji:"🥑",time:15,ingSummary:"أفوكادو + جمبري + ليمون + زيت زيتون",
+ ingredients:[["أفوكادو مقطع مكعبات","حبة واحدة"],["جمبري مسلوق","١٥٠ غرام"],["عصير ليمون","١ ملعقة كبيرة"],["زيت زيتون","١ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["اسلقي الجمبري ٢-٣ دقائق حتى ينضج ثم صفّيه.","قطّعي الأفوكادو مكعبات في وعاء التقديم.","أضيفي الجمبري فوق الأفوكادو.","اسكبي الزيت والليمون ورشّي الملح والفلفل وقلّبي برفق."]},
+{id:40,name:"عجة السبانخ والجبن",emoji:"🍳",time:15,ingSummary:"بيض + سبانخ + جبن + بهارات",
+ ingredients:[["بيض","٣ حبات"],["سبانخ مفرومة","كوب واحد"],["جبن مبشور","ربع كوب"],["ملح وفلفل أسود","حسب الرغبة"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["سخّني الزيت وقلّبي السبانخ حتى تذبل.","اخفقي البيض مع الملح والفلفل.","اسكبي البيض فوق السبانخ في المقلاة.","رشّي الجبن واطهي على نار هادئة حتى يتماسك."]},
+{id:41,name:"لحم مشوي بالأعشاب",emoji:"🥩",time:35,ingSummary:"لحم + إكليل الجبل + ثوم + زيت زيتون",
+ ingredients:[["شرائح لحم (ستيك)","٢ قطعة"],["إكليل الجبل الطازج أو الجاف","١ ملعقة صغيرة"],["ثوم مهروس","فصان"],["زيت زيتون","٢ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"]],
+ steps:["تبّلي اللحم بالثوم وإكليل الجبل والملح والفلفل.","اتركيه يتشرّب النكهة ١٥ دقيقة على الأقل.","سخّني مقلاة حديد أو شواية جيدًا.","اشوي اللحم حسب الدرجة المرغوبة ثم اتركيه يرتاح دقائق قبل التقديم."]},
+{id:42,name:"طاجن كوسة ولحم مفروم",emoji:"🥘",time:45,ingSummary:"كوسة + لحم مفروم + جبن + طماطم قليلة",
+ ingredients:[["كوسة مقطعة شرائح","٣ حبات"],["لحم مفروم","٢٥٠ غرام"],["طماطم مقطعة صغيرة","حبة واحدة"],["جبن مبشور","نصف كوب"],["بهارات وزيت زيتون","حسب الرغبة"]],
+ steps:["سخّني الفرن على ١٩٠ درجة مئوية.","اطبخي اللحم المفروم مع البهارات حتى ينضج.","رصّي طبقات من الكوسة واللحم والطماطم في صينية.","رشّي الجبن فوقها واخبزيها ٢٥-٣٠ دقيقة."]},
+{id:43,name:"شوربة بروكلي بالجبن",emoji:"🍲",time:25,ingSummary:"بروكلي + جبن + كريمة + مرق",
+ ingredients:[["بروكلي مقطع زهرات","٣ كوب"],["مرق دجاج أو خضار","٣ كوب"],["كريمة طبخ","ربع كوب"],["جبن مبشور","نصف كوب"],["ثوم وملح","حسب الرغبة"]],
+ steps:["اسلقي البروكلي في المرق حتى يلين.","اهرسي الخليط بالخلاط حتى يصبح ناعمًا.","أعيديه للقدر وأضيفي الكريمة ونصف الجبن.","اطهيها على نار هادئة ثم رشّي باقي الجبن عند التقديم."]},
+{id:44,name:"دجاج بالليمون والزعتر",emoji:"🍗",time:35,ingSummary:"دجاج + ليمون + زعتر + زيت زيتون",
+ ingredients:[["صدور دجاج","٢ حبة"],["عصير ليمون","٢ ملعقة كبيرة"],["زعتر جاف","١ ملعقة صغيرة"],["ثوم مهروس","فص واحد"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["تبّلي الدجاج بالليمون والزعتر والثوم والزيت.","اتركيه يتشرّب النكهة ١٠ دقائق على الأقل.","سخّني مقلاة على نار متوسطة.","اطهي الدجاج من الجهتين حتى ينضج تمامًا ويتحمّر."]},
+{id:45,name:"بيض مسلوق بالأفوكادو",emoji:"🥑",time:15,ingSummary:"بيض + أفوكادو + زيت زيتون + ملح",
+ ingredients:[["بيض","٢ حبة"],["أفوكادو ناضج","حبة واحدة"],["زيت زيتون","١ ملعقة كبيرة"],["ملح وفلفل أسود","حسب الرغبة"],["رقائق فلفل أحمر (اختياري)","حسب الرغبة"]],
+ steps:["اسلقي البيض ١٠-١٢ دقيقة حتى يتماسك تمامًا ثم قشّريه.","اهرسي الأفوكادو مع الملح وزيت الزيتون.","افردي هريس الأفوكادو في طبق التقديم.","قطّعي البيض فوقه ورشّي الفلفل الأسود."]},
+{id:46,name:"كفتة سمك",emoji:"🐟",time:25,ingSummary:"سمك مفروم + بقدونس + بهارات + بيضة",
+ ingredients:[["فيليه سمك مفروم ناعم","٣٠٠ غرام"],["بيضة","حبة واحدة"],["بقدونس مفروم","٢ ملعقة كبيرة"],["ثوم بودرة وكمون","حسب الرغبة"],["زيت زيتون للقلي","حسب الحاجة"]],
+ steps:["اخلطي السمك المفروم مع البيضة والبقدونس والبهارات.","شكّلي الخليط أقراصًا صغيرة.","سخّني الزيت في مقلاة على نار متوسطة.","اقلي الأقراص من الجهتين حتى تنضج وتتحمّر."]},
+{id:47,name:"صينية جمبري بالخضار",emoji:"🦐",time:25,ingSummary:"جمبري + كوسة + فلفل + ثوم",
+ ingredients:[["جمبري مقشر","٣٠٠ غرام"],["كوسة مقطعة","حبة واحدة"],["فلفل رومي ملون مقطع","حبة واحدة"],["ثوم مهروس","فصان"],["زيت زيتون وبهارات","حسب الرغبة"]],
+ steps:["سخّني الفرن على ٢٠٠ درجة مئوية.","رصّي الجمبري والخضار في صينية وأضيفي الزيت والثوم والبهارات.","قلّبي الخليط جيدًا ليتغطى بالتتبيلة.","اخبزيه ١٢-١٥ دقيقة فقط حتى ينضج الجمبري."]},
+{id:48,name:"لفائف الملفوف باللحم",emoji:"🥬",time:50,ingSummary:"ملفوف + لحم مفروم + بهارات",
+ ingredients:[["أوراق ملفوف مسلوقة","١٠ ورقات"],["لحم مفروم","٣٠٠ غرام"],["بصل مفروم وبهارات","حسب الرغبة"],["مرق أو ماء للطبخ","٢ كوب"],["زيت زيتون","١ ملعقة كبيرة"]],
+ steps:["اسلقي أوراق الملفوف حتى تلين قليلًا.","اخلطي اللحم المفروم مع البصل والبهارات.","ضعي حشوة اللحم في كل ورقة ولفّيها بإحكام.","رصّي اللفائف في قدر وأضيفي المرق واطهيها على نار هادئة ٣٠ دقيقة."]},
+{id:49,name:"مقالي القرنبيط بالبارميزان",emoji:"🥦",time:30,ingSummary:"قرنبيط + جبن بارميزان + بيض + بهارات",
+ ingredients:[["قرنبيط مقطع زهرات صغيرة","٣ كوب"],["جبن بارميزان مبشور","نصف كوب"],["بيض","حبتان"],["ثوم بودرة وبابريكا","حسب الرغبة"],["زيت زيتون","٢ ملعقة كبيرة"]],
+ steps:["سخّني الفرن على ٢١٠ درجة مئوية.","اسلقي القرنبيط بخارًا ٥ دقائق ثم صفّيه.","اخفقي البيض وأضيفي إليه القرنبيط والجبن والبهارات.","افردي الخليط في صينية واخبزيه ١٥-١٨ دقيقة حتى يتحمّر."]},
+{id:50,name:"حساء الدجاج بالافوكادو",emoji:"🥑",time:30,ingSummary:"دجاج + افوكادو + مرق + بهارات",
+ ingredients:[["صدر دجاج مسلوق ومقطع","حبة واحدة"],["مرق دجاج","٤ كوب"],["أفوكادو مقطع مكعبات","حبة واحدة"],["ثوم وكزبرة طازجة","حسب الرغبة"],["ملح وفلفل وعصير ليمون","حسب الرغبة"]],
+ steps:["اسلقي الدجاج في المرق حتى ينضج تمامًا ثم قطّعيه.","أعيدي الدجاج للمرق وأضيفي الثوم والبهارات.","اسكبي الحساء في أوعية التقديم.","أضيفي مكعبات الأفوكادو والكزبرة وعصير الليمون عند التقديم."]}
+];
+
+const grid = document.getElementById('grid');
+const resultCount = document.getElementById('resultCount');
+const searchInput = document.getElementById('searchInput');
+const filters = document.getElementById('filters');
+const overlay = document.getElementById('overlay');
+const modalContent = document.getElementById('modalContent');
+const closeBtn = document.getElementById('closeBtn');
+
+let activeFilter = 'all';
+let query = '';
+
+function timeInRange(t, key){
+  if(key === 'all') return true;
+  const [min,max] = key.split('-').map(Number);
+  return t >= min && t <= max;
+}
+
+function matches(recipe){
+  const q = query.trim();
+  const inFilter = timeInRange(recipe.time, activeFilter);
+  if(!inFilter) return false;
+  if(!q) return true;
+  const haystack = (recipe.name + ' ' + recipe.ingSummary + ' ' + recipe.ingredients.map(i=>i[0]).join(' ')).toLowerCase();
+  return haystack.includes(q.toLowerCase());
+}
+
+function render(){
+  const list = recipes.filter(matches);
+  resultCount.textContent = list.length ? `عرض ${list.length} من أصل ${recipes.length} وصفة` : '';
+  if(list.length === 0){
+    grid.innerHTML = `<div class="empty-state"><div class="e-emoji">🔍</div>لم يتم العثور على وصفات مطابقة<br>جرّبي كلمة بحث أخرى أو غيّري الفلتر</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => `
+    <div class="card" tabindex="0" role="button" data-id="${r.id}" aria-label="عرض تفاصيل وصفة ${r.name}">
+      <div class="card-top">
+        <div class="card-emoji">${r.emoji}</div>
+        <span class="card-num">#${String(r.id).padStart(2,'0')}</span>
+      </div>
+      <h3>${r.name}</h3>
+      <div class="card-ing">${r.ingSummary}</div>
+      <div class="card-bottom">
+        <span class="time-badge">⏱ ${r.time} دقيقة</span>
+        <span class="view-btn">عرض التفاصيل ←</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id){
+  const r = recipes.find(x => x.id === id);
+  if(!r) return;
+  modalContent.innerHTML = `
+    <div class="modal-head">
+      <div class="modal-emoji">${r.emoji}</div>
+      <div>
+        <h2>${r.name}</h2>
+        <div class="modal-meta">
+          <span class="time-badge">⏱ ${r.time} دقيقة</span>
+        </div>
+      </div>
+    </div>
+    <div class="section-label">🧺 المكوّنات</div>
+    <ul class="ing-list">
+      ${r.ingredients.map(([n,a]) => `<li>${n}<span class="amt">${a}</span></li>`).join('')}
+    </ul>
+    <div class="section-label">📋 طريقة التحضير</div>
+    <ol class="steps-list">
+      ${r.steps.map(s => `<li>${s}</li>`).join('')}
+    </ol>
+  `;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  closeBtn.focus();
+}
+
+function closeModal(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if(card) openModal(Number(card.dataset.id));
+});
+grid.addEventListener('keydown', e => {
+  if((e.key === 'Enter' || e.key === ' ') && e.target.closest('.card')){
+    e.preventDefault();
+    openModal(Number(e.target.closest('.card').dataset.id));
+  }
+});
+
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+searchInput.addEventListener('input', e => { query = e.target.value; render(); });
+
+filters.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  [...filters.children].forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeFilter = chip.dataset.filter;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
